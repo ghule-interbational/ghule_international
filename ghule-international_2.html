@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghule International — Connecting Markets, Delivering Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #7B0D1E;
+    --crimson-light: #A63248;
+    --rose: #C9A0A0;
+    --blush: #F2E0E0;
+    --cream: #FDF8F5;
+    --dark: #1A0A0A;
+    --mid: #3D1F1F;
+    --text: #2C1810;
+    --text-light: #6B4040;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── GLASS UTILITY ── */
+  .glass {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 4px 24px rgba(123,13,30,0.08);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(253,248,245,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(123,13,30,0.1);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo-circle {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #2C3B2C;
+    border: 1.5px solid rgba(123,13,30,0.15);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .nav-logo-circle img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--crimson); letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .nav-brand span { display: block; font-weight: 400; font-size: 0.65rem; font-family: 'Outfit', sans-serif; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--text-light);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--crimson); }
+
+  .nav-cta {
+    background: var(--crimson); color: white;
+    padding: 10px 24px; border-radius: 100px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-cta:hover { background: var(--crimson-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .hero-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .blob-1 { width: 600px; height: 600px; background: var(--rose); top: -100px; right: -150px; }
+  .blob-2 { width: 400px; height: 400px; background: var(--blush); bottom: -80px; left: -100px; }
+  .blob-3 { width: 300px; height: 300px; background: rgba(123,13,30,0.15); top: 40%; left: 10%; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid rgba(123,13,30,0.15);
+    border-radius: 100px; padding: 6px 16px 6px 8px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+    box-shadow: 0 2px 12px rgba(123,13,30,0.08);
+  }
+
+  .hero-logo-block {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.05s ease both;
+  }
+  .hero-logo-img {
+    width: 100px; height: 100px; border-radius: 50%;
+    object-fit: contain; background: #2C3B2C;
+    box-shadow: 0 4px 24px rgba(123,13,30,0.12);
+    border: 2px solid rgba(123,13,30,0.1);
+    padding: 6px;
+  }
+  .hero-company-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--dark); letter-spacing: 1px;
+  }
+  .hero-company-name span {
+    color: var(--crimson);
+  }
+  .badge-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--crimson);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hero-badge span { font-size: 0.78rem; color: var(--text-light); font-weight: 500; }
+
+  .hero-eyebrow {
+    font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--crimson);
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-headline em { color: var(--crimson); font-style: italic; }
+
+  .hero-sub {
+    max-width: 560px; font-size: 1rem; line-height: 1.7;
+    color: var(--text-light); font-weight: 400;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.5s ease both;
+    margin-bottom: 64px;
+  }
+  .btn-primary {
+    background: var(--crimson); color: white;
+    padding: 14px 32px; border-radius: 100px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.25s; box-shadow: 0 4px 20px rgba(123,13,30,0.3);
+  }
+  .btn-primary:hover { background: var(--crimson-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(123,13,30,0.35); }
+  .btn-secondary {
+    color: var(--text); border: 1.5px solid rgba(123,13,30,0.2);
+    padding: 13px 28px; border-radius: 100px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--crimson); color: var(--crimson); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.65s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--crimson); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; letter-spacing: 0.5px; }
+  .stat-div { width: 1px; background: rgba(123,13,30,0.15); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 96px 48px; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--crimson);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900; line-height: 1.1; color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .section-title em { color: var(--crimson); font-style: italic; }
+  .section-sub {
+    max-width: 520px; line-height: 1.7; color: var(--text-light);
+    font-size: 0.95rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--dark);
+    color: white;
+    position: relative; overflow: hidden;
+  }
+  #about .section-label { color: var(--rose); }
+  #about .section-title { color: white; }
+  #about .section-title em { color: var(--rose); }
+  #about .section-sub { color: rgba(255,255,255,0.6); max-width: 600px; }
+
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.3rem;
+    color: rgba(255,255,255,0.75); line-height: 1.6;
+    border-left: 3px solid var(--crimson); padding-left: 24px;
+    margin: 32px 0;
+  }
+
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px;
+  }
+  .pillar {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 20px;
+    transition: background 0.2s;
+  }
+  .pillar:hover { background: rgba(255,255,255,0.08); }
+  .pillar-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .pillar-title { font-size: 0.85rem; font-weight: 600; color: white; margin-bottom: 4px; }
+  .pillar-text { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .about-right {
+    position: relative;
+  }
+  .vision-card, .mission-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 36px;
+  }
+  .vision-card { margin-bottom: 20px; }
+  .vm-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--crimson);
+    background: rgba(123,13,30,0.2); border-radius: 100px;
+    padding: 4px 12px; margin-bottom: 16px;
+  }
+  .vm-text {
+    font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.7;
+  }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--cream); }
+  .products-header { max-width: 1100px; margin: 0 auto 56px; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .product-card {
+    border-radius: 28px; overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 16px rgba(123,13,30,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(123,13,30,0.14); }
+
+  .product-image {
+    width: 100%; height: 220px; object-fit: cover;
+    display: block;
+    background: var(--blush);
+    position: relative; overflow: hidden;
+  }
+  .product-img-placeholder {
+    width: 100%; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .product-img-jaggery { background: linear-gradient(135deg, #F5E6C8 0%, #E8C97E 100%); }
+  .product-img-turmeric { background: linear-gradient(135deg, #FFF0A0 0%, #F5B800 100%); }
+  .product-img-tshirt { background: linear-gradient(135deg, #E8F0FF 0%, #B8CFFF 100%); }
+
+  .product-body { padding: 28px; }
+  .product-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+  }
+  .product-tag {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.5px;
+    background: var(--blush); color: var(--crimson);
+    border-radius: 100px; padding: 4px 10px;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;
+  }
+  .product-desc {
+    font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-bottom: 20px;
+  }
+
+  .product-specs {
+    border-top: 1px solid var(--blush); padding-top: 20px;
+  }
+  .spec-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-bottom: 1px solid rgba(242,224,224,0.5);
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { font-size: 0.75rem; color: var(--text-light); font-weight: 500; }
+  .spec-val { font-size: 0.75rem; color: var(--dark); font-weight: 600; }
+
+  .product-packaging {
+    margin-top: 16px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .pkg-chip {
+    font-size: 0.7rem; font-weight: 500;
+    background: var(--dark); color: white;
+    border-radius: 100px; padding: 4px 10px;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: white;
+    border-top: 1px solid var(--blush);
+    border-bottom: 1px solid var(--blush);
+  }
+  .services-inner { max-width: 1100px; margin: 0 auto; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;
+  }
+  .service-card {
+    border-radius: 24px; padding: 32px;
+    border: 1px solid var(--blush);
+    transition: all 0.25s;
+  }
+  .service-card:hover {
+    border-color: rgba(123,13,30,0.25);
+    box-shadow: 0 8px 32px rgba(123,13,30,0.08);
+    transform: translateY(-4px);
+  }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 16px;
+    background: var(--blush); display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 20px;
+  }
+  .service-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .service-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+
+  .certs-row {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px;
+  }
+  .cert-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--blush); border-radius: 100px; padding: 10px 18px;
+  }
+  .cert-check { color: var(--crimson); font-size: 1rem; font-weight: 700; }
+  .cert-text { font-size: 0.82rem; font-weight: 600; color: var(--dark); }
+
+  /* ── GOALS ── */
+  #goals {
+    background: var(--crimson);
+    color: white; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #goals::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  #goals .section-label { color: rgba(255,255,255,0.6); }
+  #goals .section-title { color: white; text-align: center; }
+  #goals .section-title em { color: rgba(255,255,255,0.7); }
+  .goals-tagline {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.1rem; color: rgba(255,255,255,0.75); margin: 0 auto 48px;
+    max-width: 500px;
+  }
+
+  .goals-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .goal-item {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 24px;
+    text-align: left;
+    transition: background 0.2s;
+  }
+  .goal-item:hover { background: rgba(255,255,255,0.15); }
+  .goal-check { font-size: 1.2rem; margin-bottom: 10px; }
+  .goal-text { font-size: 0.85rem; font-weight: 500; color: white; line-height: 1.4; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-info-items { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--blush); display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-detail { font-size: 0.92rem; color: var(--dark); font-weight: 500; }
+  .contact-detail small { display: block; font-size: 0.75rem; color: var(--text-light); font-weight: 400; margin-bottom: 2px; }
+
+  .contact-form-card {
+    background: white; border-radius: 28px; padding: 40px;
+    box-shadow: 0 4px 32px rgba(123,13,30,0.08);
+    border: 1px solid var(--blush);
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--dark); margin-bottom: 24px;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-light); margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px; border-radius: 12px;
+    border: 1.5px solid var(--blush); background: var(--cream);
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem; color: var(--dark);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--crimson); }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-submit {
+    width: 100%; background: var(--crimson); color: white;
+    border: none; border-radius: 100px; padding: 14px;
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s, transform 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--crimson-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: 1.1rem; color: white;
+  }
+  .footer-brand span { display: block; font-family: 'Outfit', sans-serif; font-size: 0.7rem; font-weight: 400; color: rgba(255,255,255,0.4); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+  .footer-copy { font-size: 0.78rem; }
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-social {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.75rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .footer-social:hover { background: var(--crimson); border-color: var(--crimson); color: white; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(36px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 3px; background: var(--crimson);
+    border-radius: 100px; margin: 20px 0;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .products-grid, .services-grid, .goals-grid { grid-template-columns: 1fr; }
+    .about-pillars { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-circle">
+      <img src="/mnt/user-data/uploads/G_I-removebg-preview.png" alt="Ghule International Logo">
+    </div>
+    <div class="nav-brand">
+      Ghule International
+      <span>Connecting Markets, Delivering Trust</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">
+    Get in Touch
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-blob blob-1"></div>
+  <div class="hero-bg-blob blob-2"></div>
+  <div class="hero-bg-blob blob-3"></div>
+
+  <div class="hero-logo-block">
+    <img src="/mnt/user-data/uploads/G_I-removebg-preview.png" alt="Ghule International" class="hero-logo-img">
+    <div class="hero-company-name">GHULE <span>INTERNATIONAL</span></div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    <span>Based in Navi Mumbai, India · Exporting Globally</span>
+  </div>
+
+  <p class="hero-eyebrow">Premium Indian Exports</p>
+
+  <h1 class="hero-headline">
+    Connecting <em>Markets,</em><br>Delivering Trust
+  </h1>
+
+  <p class="hero-sub">
+    High-quality jaggery, turmeric, and cotton apparel from India to the world. Reliable supply chain, competitive pricing, and custom solutions for importers and wholesalers worldwide.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">
+      Explore Products
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+    </a>
+    <a href="#contact" class="btn-secondary">
+      Request a Quote
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Export Categories</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Quality Guaranteed</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num">IEC</div>
+      <div class="stat-label">Certified Exporter</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Custom Packaging</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div>
+      <p class="section-label reveal">About the Company</p>
+      <h2 class="section-title reveal reveal-delay-1">Premium Indian<br><em>Export Partner</em></h2>
+      <div class="divider reveal reveal-delay-2"></div>
+      <p class="section-sub reveal reveal-delay-2">
+        Ghule International is an Indian export company dedicated to delivering high-quality agricultural and textile products to international markets. We work with trusted manufacturers and suppliers to ensure consistent quality, competitive pricing, and reliable service for importers, wholesalers, distributors, and retailers worldwide.
+      </p>
+      <blockquote class="about-quote reveal reveal-delay-3">
+        "Committed to delivering quality products and building long-term global partnerships."
+      </blockquote>
+      <div class="about-pillars reveal reveal-delay-3">
+        <div class="pillar">
+          <div class="pillar-icon">🏆</div>
+          <div class="pillar-title">Export Quality</div>
+          <div class="pillar-text">Products meeting international standards</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">💰</div>
+          <div class="pillar-title">Competitive Pricing</div>
+          <div class="pillar-text">Best rates for global buyers</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🔗</div>
+          <div class="pillar-title">Reliable Chain</div>
+          <div class="pillar-text">Consistent, dependable supply</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📦</div>
+          <div class="pillar-title">Custom Packaging</div>
+          <div class="pillar-text">Tailored to your brand needs</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right reveal reveal-delay-2">
+      <div class="vision-card">
+        <span class="vm-tag">Vision</span>
+        <p class="vm-text">To establish Ghule International as a globally trusted export partner, known for delivering premium Indian products, maintaining the highest standards of quality, and building lasting relationships with customers across the world.</p>
+      </div>
+      <div class="mission-card">
+        <span class="vm-tag">Mission</span>
+        <p class="vm-text">To source and supply high-quality jaggery products, turmeric powder, and cotton apparel while ensuring customer satisfaction, competitive pricing, timely delivery, and sustainable business growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <p class="section-label reveal">What We Export</p>
+    <h2 class="section-title reveal reveal-delay-1">Our <em>Products</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <p class="section-sub reveal reveal-delay-2">Three core categories — all natural, export-grade, and available in flexible packaging options to suit your market needs.</p>
+  </div>
+  <div class="products-grid">
+
+    <!-- JAGGERY -->
+    <div class="product-card reveal">
+      <img src="/mnt/user-data/uploads/9bc208ea-4ad5-428d-ba43-4be311c37ef1.png" alt="Jaggery" style="width:100%;height:220px;object-fit:cover;display:block;">
+      <div class="product-body">
+        <div class="product-tags">
+          <span class="product-tag">Natural</span>
+          <span class="product-tag">Chemical-Free</span>
+          <span class="product-tag">Export Grade</span>
+        </div>
+        <h3 class="product-name">Jaggery</h3>
+        <p class="product-desc">Available as powder, cubes, and traditional blocks. Rich taste and aroma — ideal for retail, food processing, bakery, and beverage industries.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Color</span><span class="spec-val">Golden Brown</span></div>
+          <div class="spec-row"><span class="spec-key">Purity</span><span class="spec-val">100% Pure</span></div>
+          <div class="spec-row"><span class="spec-key">Moisture</span><span class="spec-val">&lt;5%</span></div>
+          <div class="spec-row"><span class="spec-key">Shelf Life</span><span class="spec-val">6–18 Months</span></div>
+        </div>
+        <div class="product-packaging">
+          <span class="pkg-chip">500g</span>
+          <span class="pkg-chip">1kg</span>
+          <span class="pkg-chip">5kg</span>
+          <span class="pkg-chip">25kg</span>
+          <span class="pkg-chip">50kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TURMERIC -->
+    <div class="product-card reveal reveal-delay-1">
+      <img src="/mnt/user-data/uploads/4a47cb17-fa9f-4f83-b321-67d98bf73d67.png" alt="Turmeric Powder" style="width:100%;height:220px;object-fit:cover;display:block;">
+      <div class="product-body">
+        <div class="product-tags">
+          <span class="product-tag">Pure</span>
+          <span class="product-tag">High Quality</span>
+          <span class="product-tag">Hygienically Processed</span>
+        </div>
+        <h3 class="product-name">Turmeric Powder</h3>
+        <p class="product-desc">Bright yellow fine powder from Curcuma longa. 100% pure with no additives — perfect for spice distributors, cosmetics, and health product manufacturers.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Botanical</span><span class="spec-val">Curcuma longa</span></div>
+          <div class="spec-row"><span class="spec-key">Color</span><span class="spec-val">Bright Yellow</span></div>
+          <div class="spec-row"><span class="spec-key">Moisture</span><span class="spec-val">&lt;10%</span></div>
+          <div class="spec-row"><span class="spec-key">Shelf Life</span><span class="spec-val">12–24 Months</span></div>
+        </div>
+        <div class="product-packaging">
+          <span class="pkg-chip">500g</span>
+          <span class="pkg-chip">1kg</span>
+          <span class="pkg-chip">5kg</span>
+          <span class="pkg-chip">25kg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COTTON T-SHIRTS -->
+    <div class="product-card reveal reveal-delay-2">
+      <img src="/mnt/user-data/uploads/6ee2a1c3-55ea-49bb-8f69-348a9219e8eb.png" alt="Cotton T-Shirts" style="width:100%;height:220px;object-fit:cover;display:block;">
+      <div class="product-body">
+        <div class="product-tags">
+          <span class="product-tag">Premium Fabric</span>
+          <span class="product-tag">Custom Branding</span>
+          <span class="product-tag">Bulk Supply</span>
+        </div>
+        <h3 class="product-name">Cotton T-Shirts</h3>
+        <p class="product-desc">Round neck, polo, and oversized styles in 180–240 GSM. Custom screen printing, DTF, puff printing, and private label — all types of packaging available.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Styles</span><span class="spec-val">Round, Polo, Oversized</span></div>
+          <div class="spec-row"><span class="spec-key">GSM Options</span><span class="spec-val">180 / 220 / 240</span></div>
+          <div class="spec-row"><span class="spec-key">Printing</span><span class="spec-val">Screen, DTF, Puff</span></div>
+          <div class="spec-row"><span class="spec-key">Label</span><span class="spec-val">Private Label Available</span></div>
+        </div>
+        <div class="product-packaging">
+          <span class="pkg-chip">Bulk Orders</span>
+          <span class="pkg-chip">OEM</span>
+          <span class="pkg-chip">Custom Pack</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <p class="section-label reveal">What We Offer</p>
+    <h2 class="section-title reveal reveal-delay-1">Export <em>Services</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <p class="section-sub reveal reveal-delay-2">End-to-end export support — from sourcing to shipment, with all documentation handled.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">📦</div>
+        <div class="service-name">Bulk Orders</div>
+        <div class="service-desc">Large-volume supply with consistent quality and competitive pricing for wholesalers and distributors.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🏷️</div>
+        <div class="service-name">Private Label</div>
+        <div class="service-desc">Manufacturing and branding under your label. Custom packaging, logo printing, and product customization.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🎁</div>
+        <div class="service-name">Custom Packaging</div>
+        <div class="service-desc">Tailored packaging solutions to meet retail or B2B requirements in any size or format.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🔧</div>
+        <div class="service-name">OEM Services</div>
+        <div class="service-desc">Original equipment manufacturing for partners needing custom product formulations or designs.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🚢</div>
+        <div class="service-name">International Shipping</div>
+        <div class="service-desc">Full shipping coordination and logistics support for seamless delivery to your destination.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">📄</div>
+        <div class="service-name">Export Documentation</div>
+        <div class="service-desc">Complete documentation support — invoices, packing lists, certificates of origin, and customs paperwork.</div>
+      </div>
+    </div>
+
+    <div class="certs-row reveal reveal-delay-2">
+      <div class="cert-pill"><span class="cert-check">✔</span><span class="cert-text">GST Registered</span></div>
+      <div class="cert-pill"><span class="cert-check">✔</span><span class="cert-text">Udyam Registered</span></div>
+      <div class="cert-pill"><span class="cert-check">✔</span><span class="cert-text">Import Export Code (IEC)</span></div>
+      <div class="cert-pill"><span class="cert-check">✔</span><span class="cert-text">Export Documentation Support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <p class="section-label reveal">Our Direction</p>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center">Our <em>Goals</em></h2>
+  <p class="goals-tagline reveal reveal-delay-2">"Driven by quality, guided by trust, and focused on global growth."</p>
+
+  <div class="goals-grid">
+    <div class="goal-item reveal">
+      <div class="goal-check">🏅</div>
+      <div class="goal-text">Deliver Premium Quality Products</div>
+    </div>
+    <div class="goal-item reveal reveal-delay-1">
+      <div class="goal-check">🌍</div>
+      <div class="goal-text">Expand into International Markets</div>
+    </div>
+    <div class="goal-item reveal reveal-delay-2">
+      <div class="goal-check">🤝</div>
+      <div class="goal-text">Build Long-Term Customer Relationships</div>
+    </div>
+    <div class="goal-item reveal reveal-delay-1">
+      <div class="goal-check">⚡</div>
+      <div class="goal-text">Ensure Reliable and Timely Deliveries</div>
+    </div>
+    <div class="goal-item reveal reveal-delay-2">
+      <div class="goal-check">✨</div>
+      <div class="goal-text">Provide Customized Export Solutions</div>
+    </div>
+    <div class="goal-item reveal reveal-delay-3">
+      <div class="goal-check">🇮🇳</div>
+      <div class="goal-text">Promote Indian Excellence Worldwide</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label reveal">Get in Touch</p>
+      <h2 class="section-title reveal reveal-delay-1">Let's Work<br><em>Together</em></h2>
+      <div class="divider reveal reveal-delay-2"></div>
+      <p class="section-sub reveal reveal-delay-2">
+        Interested in sourcing our products? Reach out for pricing, samples, or any export inquiries. We respond promptly.
+      </p>
+      <div class="contact-info-items reveal reveal-delay-3">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail">
+            <small>Phone</small>
+            +91 9372748385
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <small>Email</small>
+            ghuleinternational01@gmail.com
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <small>Location</small>
+            Navi Mumbai, Maharashtra, India
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">in</div>
+          <div class="contact-detail">
+            <small>LinkedIn</small>
+            Ghule International
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <div class="contact-detail">
+            <small>Instagram</small>
+            @ghule_international
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-card reveal reveal-delay-2">
+      <div class="form-title">Send an Enquiry</div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@company.com">
+      </div>
+      <div class="form-group">
+        <label>Country</label>
+        <input type="text" placeholder="United States">
+      </div>
+      <div class="form-group">
+        <label>Product Interest</label>
+        <select>
+          <option value="">Select a product...</option>
+          <option>Jaggery (Powder / Cubes / Blocks)</option>
+          <option>Turmeric Powder</option>
+          <option>Cotton T-Shirts</option>
+          <option>Multiple Products</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your requirements, quantity needed, or any questions..."></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand" style="display:flex;align-items:center;gap:12px;">
+    <img src="/mnt/user-data/uploads/G_I-removebg-preview.png" alt="Logo" style="width:40px;height:40px;border-radius:50%;object-fit:contain;background:#2C3B2C;padding:3px;">
+    <div>
+      Ghule International
+      <span>Connecting Markets, Delivering Trust</span>
+    </div>
+  </div>
+  <div class="footer-copy">© 2025 Ghule International. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#" class="footer-social">in</a>
+    <a href="#" class="footer-social">ig</a>
+    <a href="mailto:ghuleinternational01@gmail.com" class="footer-social">✉</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Enquiry Sent!';
+    btn.style.background = '#2D7D46';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
